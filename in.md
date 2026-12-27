@@ -232,6 +232,8 @@ For a publicly trusted certificate, you normally do not need to pass a custom `c
 
 ### Request and response model
 
+If the peer's concurrent-stream limit is reached, `h3.request()` queues the request until a MAX_STREAMS credit frees a slot, so it does not throw for that reason.
+
 `h3.request(options)` returns a request handle with:
 
 | Member | Description |
@@ -337,6 +339,7 @@ At the connection level:
 
 - `write(data, { streamId, offset, fin })` writes data to a stream.
 - `writeAsync(data, { streamId, fin, signal, timeout, maxChunkSize })` waits for flow-control or congestion capacity and writes in chunks. It resolves with write statistics.
+- `write(data, { streamId, fin })` queues the data and returns. It does not fail because the congestion window is full; frames are sent as the window opens. It still throws when flow-control credit is insufficient, so use `writeAsync()` for large payloads.
 - `sendDatagram(data)` sends a QUIC DATAGRAM frame when peer support has been negotiated.
 - `stopSending(streamId, errorCode)` asks the peer to stop sending on a stream.
 - `resetStream(streamId, errorCode)` resets the local sending side of a stream.

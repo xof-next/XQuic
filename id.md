@@ -231,6 +231,8 @@ Untuk sertifikat publik yang sudah dipercaya sistem, biasanya kamu tidak perlu m
 
 ### Model request dan response
 
+Jika batas stream serentak dari peer sudah tercapai, `h3.request()` mengantrekan request sampai kredit MAX_STREAMS membebaskan slot, sehingga tidak melempar error karena alasan itu.
+
 `h3.request(options)` mengembalikan handle request dengan properti berikut:
 
 | Member | Penjelasan |
@@ -336,6 +338,7 @@ Pada level koneksi:
 
 - `write(data, { streamId, offset, fin })` mengirim data ke stream.
 - `writeAsync(data, { streamId, fin, signal, timeout, maxChunkSize })` menunggu kapasitas flow control atau congestion, lalu mengirim data per chunk. Promise mengembalikan statistik penulisan.
+- `write(data, { streamId, fin })` mengantrekan data lalu langsung kembali. Tidak gagal hanya karena congestion window penuh; frame dikirim saat window terbuka. Tetap melempar error jika kredit flow control tidak cukup, jadi gunakan `writeAsync()` untuk payload besar.
 - `sendDatagram(data)` mengirim frame QUIC DATAGRAM jika dukungan peer sudah dinegosiasikan.
 - `stopSending(streamId, errorCode)` meminta peer menghentikan pengiriman pada stream.
 - `resetStream(streamId, errorCode)` mereset sisi pengiriman lokal sebuah stream.

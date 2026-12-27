@@ -292,7 +292,7 @@ client.on('error', error => {
 
 ## 9. Flow control and asynchronous writes
 
-`connection.write()` is a synchronous low-level operation. It can throw when the connection is not open, stream state is invalid, flow-control credit is exhausted, or the congestion window cannot accept more data.
+`connection.write()` is a synchronous low-level operation. It can throw when the connection is not open, stream state is invalid, or flow-control credit is exhausted. A full congestion window does not cause a throw: the data is queued and sent as the window opens. For large payloads, use `writeAsync()`, which waits for credit.
 
 For larger payloads, use `writeAsync()`:
 

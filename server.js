@@ -17,40 +17,31 @@ server.on('listening', ({ address, port }) => {
 
 server.on('connection', conn => {
     console.log('[QUIC] Connection established');
-
     const h3 = attachHTTP3(conn);
-
     h3.on('request', req => {
         const contentType = req.headers['content-type'] || '-';
         const contentLength = Number(req.headers['content-length'] || 0);
-
         console.log(
              `[HTTP/3] ${req.method} ${req.path}` +
             ` | type=${contentType}` +
             ` | length=${contentLength}B`);
-
         let received = 0;
         const chunks = [];
-
         req.on('data', chunk => {
             received += chunk.length;
             chunks.push(chunk);
-
             console.log(`[HTTP/3 DATA] chunk=${chunk.length}B total=${received}B`);
         });
 
         req.on('end', () => {
             console.log(`[HTTP/3 BODY END] received=${received}B expected=${contentLength}B`);
-
             if (contentLength > 0 && received !== contentLength) {
                 console.error(`[HTTP/3 BODY ERROR] expected ${contentLength}B, received ${received}`);
             }
-
             const body = Buffer.concat(chunks);
             if (body.length > 0 && body.length <= 4096) {
                 console.log(`[HTTP/3 ECHO] ${body.toString('utf8')}`);
             }
-
             req.respond(200, { 'content-type': contentType === '-' ? 'application/octet-stream' : contentType }, body );
         });
     });

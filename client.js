@@ -129,13 +129,9 @@ function waitReady(conn, timeout, logger) {
 }
 
 function monitorSettings(h3, timeout, logger = logEvent) {
-    // SETTINGS arrive instead of blocking request transmission. Keep observing
-    // the control stream, but make a missing SETTINGS frame diagnostic-only;
-    // the request's own response deadline remains authoritative.
     let timer = null;
     let stopped = false;
     let warned = false;
-
     const cleanup = () => {
         if (stopped) return;
         stopped = true;
@@ -223,10 +219,7 @@ async function attemptHttp3({ host, address, family, port, path, timeout, respon
         conn = await client.connect(address, port);
         const local = client.socket?.address?.();
         logEvent('UDP', `QUIC connection object created; local=${local?.address || '?'}:${local?.port || '?'}, remote=${address}:${port}`);
-
-        // Attach HTTP/3 stream listeners before awaiting the TLS/QUIC ready event.
-        // This prevents any immediately delivered peer uni-stream bytes from being
-        // emitted before the HTTP/3 layer has subscribed to the transport.
+        
         const h3 = attachHTTP3(conn, { useHuffman: true, maxFieldSectionSize: 65536 });
         h3.on('error', err => logEvent('HTTP/3', `error: ${err.message}`));
         logEvent('STATE', 'HTTP/3 receive layer attached; QUIC Initial sent / handshake pending');

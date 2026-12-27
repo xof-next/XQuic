@@ -1,6 +1,6 @@
 {
   "name": "@xof/quic",
-  "version": "1.0.1",
+  "version": "1.2.0",
   "description": "Low-level QUIC v1/v2 and HTTP/3 stack with async flow control, pacing, opt-in DPLPMTUD, and an H3-first diagnostic client with verified HTTP/2/1.1 fallback.",
   "keywords": [
     "quic",
@@ -20,6 +20,7 @@
     "protocol",
     "transport",
     "nodejs",
+    "xquicjs",
     "node",
     "low-level",
     "network-stack",
@@ -41,14 +42,15 @@
   },
   "license": "UNLICENSED",
   "author": {
-    "name": "XOF Project",
+    "name": "XOF Tech",
     "url": "https://github.com/xof-next"
   },
   "contributors": [
     {
-      "name": "XOF Project"
+      "name": "XOF Tech"
     }
   ],
+  "license": "MIT",
   "type": "commonjs",
   "main": "./lib/index.js",
   "exports": {
@@ -61,23 +63,26 @@
     "client.js",
     "client",
     "lib/",
-    "examples/",
     "interop/",
     "test/",
     "README.md",
     "CHANGELOG.md",
-    "RFC-CONFORMANCE-AUDIT.md",
+    "CONFORMANCE-AUDIT.md",
     "in.md",
     "id.md",
     "in.error.md",
-    "id.error.md"
+    "id.error.md",
+    "LICENSE",
+    "scripts/"
   ],
   "engines": {
     "node": ">=20.0.0"
   },
   "scripts": {
     "dev": "node --watch server.js",
-    "client": "node client.js"
+    "client": "node client.js",
+    "test": "node --test test/*.test.js",
+    "bench": "node scripts/bench.js"
   },
   "publishConfig": {
     "access": "public"

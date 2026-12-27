@@ -34,6 +34,25 @@ For the complete installation guide, examples, configuration reference, and API 
 
 ## Project links
 
-- [GitHub repository](https://github.com/Xyraakyzzz/XQuic)
-- [Issue tracker](https://github.com/Xyraakyzzz/XQuic/issues)
+- [GitHub repository](https://github.com/xof-next/XQuic)
+- [Issue tracker](https://github.com/xof-next/XQuic/issues)
 - [XOF Project](https://github.com/xof-next)
+
+## Testing and conformance
+
+```bash
+npm test
+```
+
+The suite uses Node's built-in test runner and has no dependencies. It covers RFC 9001 and RFC 9000 known-answer vectors, RFC 7541 Huffman vectors, loopback HTTP/3 traffic (including 4 MiB bodies and 200 sequential requests), malformed and oversized packets, a path that drops 3% of datagrams, and a fuzzing pass.
+
+- [CHANGELOG.md](./CHANGELOG.md) lists the fixes in each release.
+- [CONFORMANCE-AUDIT.md](./CONFORMANCE-AUDIT.md) records what was verified, what was changed, and what was not verified.
+
+## Benchmark
+
+```bash
+npm run bench
+```
+
+`scripts/bench.js` runs client and server in one process over loopback. The numbers compare builds with each other; they are not a server capacity measurement.

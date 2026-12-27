@@ -280,7 +280,7 @@ client.on('error', error => {
 
 ## 9. Flow control dan asynchronous write
 
-`connection.write()` adalah operasi low-level synchronous. Method ini dapat melempar error ketika koneksi belum terbuka, state stream tidak valid, credit flow control habis, atau congestion window belum dapat menerima data.
+`connection.write()` adalah operasi low-level synchronous. Method ini dapat melempar error ketika koneksi belum terbuka, state stream tidak valid, atau credit flow control habis. Congestion window yang penuh tidak melempar error: data diantrekan dan dikirim saat window terbuka. Untuk payload besar, gunakan `writeAsync()`, yang menunggu kredit.
 
 Untuk payload besar, gunakan `writeAsync()`:
 
